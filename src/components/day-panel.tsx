@@ -1,19 +1,15 @@
-import { useMemo } from "react"
-import {
-  addDays,
-  format,
-  isSameDay,
-} from "date-fns"
+import { useMemo } from "react";
+import { addDays, format, isSameDay } from "date-fns";
 import {
   ChevronLeft,
   ChevronRight,
   MapPin,
   Plus,
   Sparkles,
-} from "lucide-react"
+} from "lucide-react";
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   PRIORITY_MAP,
   eventDurationMinutes,
@@ -22,17 +18,17 @@ import {
   formatTime,
   sortEvents,
   type CalendarEvent,
-} from "@/lib/calendar"
-import { cn } from "@/lib/utils"
+} from "@/lib/calendar";
+import { cn } from "@/lib/utils";
 
 interface DayPanelProps {
-  selectedDate: Date
-  events: CalendarEvent[]
-  onChangeDate: (date: Date) => void
-  onOpenEvent: (event: CalendarEvent) => void
-  onAddEvent: (date: Date) => void
-  compact?: boolean
-  className?: string
+  selectedDate: Date;
+  events: CalendarEvent[];
+  onChangeDate: (date: Date) => void;
+  onOpenEvent: (event: CalendarEvent) => void;
+  onAddEvent: (date: Date) => void;
+  compact?: boolean;
+  className?: string;
 }
 
 export function DayPanel({
@@ -44,19 +40,19 @@ export function DayPanel({
   compact = false,
   className,
 }: DayPanelProps) {
-  const dayKey = formatDateKey(selectedDate)
+  const dayKey = formatDateKey(selectedDate);
   const dayEvents = useMemo(
     () => sortEvents(events.filter((event) => event.date === dayKey)),
     [events, dayKey],
-  )
+  );
 
   const totalMinutes = dayEvents.reduce(
     (total, event) => total + eventDurationMinutes(event),
     0,
-  )
-  const allDayCount = dayEvents.filter((event) => event.allDay).length
-  const isToday = isSameDay(selectedDate, new Date())
-  const isTomorrow = isSameDay(selectedDate, addDays(new Date(), 1))
+  );
+  const allDayCount = dayEvents.filter((event) => event.allDay).length;
+  const isToday = isSameDay(selectedDate, new Date());
+  const isTomorrow = isSameDay(selectedDate, addDays(new Date(), 1));
 
   return (
     <div
@@ -146,7 +142,9 @@ export function DayPanel({
             <div className="flex size-10 items-center justify-center rounded-xl bg-brand/10 text-brand">
               <Sparkles className="size-5" strokeWidth={1.7} />
             </div>
-            <p className="mt-3 text-[13px] font-medium">A little breathing room</p>
+            <p className="mt-3 text-[13px] font-medium">
+              A little breathing room
+            </p>
             <p className="mt-1 max-w-[190px] text-[11px] leading-relaxed text-muted-foreground">
               Nothing scheduled. Protect the space or add something worth
               looking forward to.
@@ -164,8 +162,8 @@ export function DayPanel({
         ) : (
           <div className="relative space-y-2 before:absolute before:top-2 before:bottom-2 before:left-[63px] before:w-px before:bg-border">
             {dayEvents.map((event) => {
-              const priority = PRIORITY_MAP[event.priority]
-              const PriorityIcon = priority.icon
+              const priority = PRIORITY_MAP[event.priority];
+              const PriorityIcon = priority.icon;
               return (
                 <button
                   key={event.id}
@@ -216,7 +214,7 @@ export function DayPanel({
                     </p>
                   </div>
                 </button>
-              )
+              );
             })}
 
             {compact && (
@@ -252,5 +250,5 @@ export function DayPanel({
         </div>
       )}
     </div>
-  )
+  );
 }

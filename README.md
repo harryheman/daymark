@@ -34,7 +34,7 @@ npm run lint     # run oxlint
 ## Keyboard shortcuts
 
 | Key            | Action        |
-|----------------|---------------|
+| -------------- | ------------- |
 | `N`            | New event     |
 | `T`            | Jump to today |
 | `M`            | Month view    |

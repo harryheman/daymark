@@ -6,4 +6,4 @@
 export const brandCalendarClassNames = {
   today:
     "rounded-(--cell-radius) bg-brand/12 font-semibold text-brand data-[selected=true]:bg-transparent",
-}
+};

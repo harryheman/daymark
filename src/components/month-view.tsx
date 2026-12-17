@@ -1,4 +1,4 @@
-import { useMemo } from "react"
+import { useMemo } from "react";
 import {
   addDays,
   differenceInCalendarDays,
@@ -9,8 +9,8 @@ import {
   isSameMonth,
   startOfMonth,
   startOfWeek,
-} from "date-fns"
-import { Plus } from "lucide-react"
+} from "date-fns";
+import { Plus } from "lucide-react";
 
 import {
   PRIORITY_MAP,
@@ -18,18 +18,18 @@ import {
   formatShortTime,
   sortEvents,
   type CalendarEvent,
-} from "@/lib/calendar"
-import { cn } from "@/lib/utils"
+} from "@/lib/calendar";
+import { cn } from "@/lib/utils";
 
-const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 interface MonthViewProps {
-  currentDate: Date
-  selectedDate: Date
-  events: CalendarEvent[]
-  onSelectDate: (date: Date) => void
-  onOpenEvent: (event: CalendarEvent) => void
-  onAddEvent: (date: Date) => void
+  currentDate: Date;
+  selectedDate: Date;
+  events: CalendarEvent[];
+  onSelectDate: (date: Date) => void;
+  onOpenEvent: (event: CalendarEvent) => void;
+  onAddEvent: (date: Date) => void;
 }
 
 export function MonthView({
@@ -43,29 +43,32 @@ export function MonthView({
   const { days, weeks } = useMemo(() => {
     const gridStart = startOfWeek(startOfMonth(currentDate), {
       weekStartsOn: 1,
-    })
-    const lastDay = endOfMonth(currentDate)
-    const offset = differenceInCalendarDays(gridStart, startOfMonth(currentDate))
-    const weekCount = Math.ceil((offset + lastDay.getDate()) / 7)
+    });
+    const lastDay = endOfMonth(currentDate);
+    const offset = differenceInCalendarDays(
+      gridStart,
+      startOfMonth(currentDate),
+    );
+    const weekCount = Math.ceil((offset + lastDay.getDate()) / 7);
     return {
       weeks: weekCount,
       days: eachDayOfInterval({
         start: gridStart,
         end: addDays(gridStart, weekCount * 7 - 1),
       }),
-    }
-  }, [currentDate])
+    };
+  }, [currentDate]);
 
   const eventsByDay = useMemo(() => {
-    const map = new Map<string, CalendarEvent[]>()
+    const map = new Map<string, CalendarEvent[]>();
     for (const event of events) {
-      const list = map.get(event.date) ?? []
-      list.push(event)
-      map.set(event.date, list)
+      const list = map.get(event.date) ?? [];
+      list.push(event);
+      map.set(event.date, list);
     }
-    for (const [key, list] of map) map.set(key, sortEvents(list))
-    return map
-  }, [events])
+    for (const [key, list] of map) map.set(key, sortEvents(list));
+    return map;
+  }, [events]);
 
   return (
     <div className="overflow-hidden rounded-2xl border bg-card shadow-[0_1px_3px_rgba(0,0,0,0.03)] min-[900px]:flex min-[900px]:min-h-0 min-[900px]:flex-1 min-[900px]:flex-col">
@@ -88,13 +91,13 @@ export function MonthView({
         style={{ gridTemplateRows: `repeat(${weeks}, minmax(0, 1fr))` }}
       >
         {days.map((day) => {
-          const dateKey = formatDateKey(day)
-          const dayEvents = eventsByDay.get(dateKey) ?? []
-          const inMonth = isSameMonth(day, currentDate)
-          const selected = isSameDay(day, selectedDate)
-          const today = isSameDay(day, new Date())
-          const visibleEvents = dayEvents.slice(0, 3)
-          const hiddenCount = dayEvents.length - visibleEvents.length
+          const dateKey = formatDateKey(day);
+          const dayEvents = eventsByDay.get(dateKey) ?? [];
+          const inMonth = isSameMonth(day, currentDate);
+          const selected = isSameDay(day, selectedDate);
+          const today = isSameDay(day, new Date());
+          const visibleEvents = dayEvents.slice(0, 3);
+          const hiddenCount = dayEvents.length - visibleEvents.length;
 
           return (
             <div
@@ -105,13 +108,13 @@ export function MonthView({
               aria-pressed={selected}
               onClick={() => onSelectDate(day)}
               onDoubleClick={(event) => {
-                if (event.target === event.currentTarget) onAddEvent(day)
+                if (event.target === event.currentTarget) onAddEvent(day);
               }}
               onKeyDown={(event) => {
-                if (event.target !== event.currentTarget) return
+                if (event.target !== event.currentTarget) return;
                 if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault()
-                  onSelectDate(day)
+                  event.preventDefault();
+                  onSelectDate(day);
                 }
               }}
               className={cn(
@@ -154,11 +157,11 @@ export function MonthView({
                 <button
                   type="button"
                   onClick={(event) => {
-                    event.stopPropagation()
-                    onAddEvent(day)
+                    event.stopPropagation();
+                    onAddEvent(day);
                   }}
                   aria-label={`Add event on ${format(day, "MMMM d")}`}
-                  className="ml-auto flex size-5 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-all group-hover/day:opacity-100 hover:bg-background hover:text-foreground focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-ring/50"
+                  className="hidden ml-auto sm:flex size-5 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-all group-hover/day:opacity-100 hover:bg-background hover:text-foreground focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-ring/50"
                 >
                   <Plus className="size-3.5" />
                 </button>
@@ -166,14 +169,14 @@ export function MonthView({
 
               <div className="mt-1 hidden flex-1 flex-col gap-0.5 sm:flex">
                 {visibleEvents.map((event) => {
-                  const priority = PRIORITY_MAP[event.priority]
+                  const priority = PRIORITY_MAP[event.priority];
                   return (
                     <button
                       key={event.id}
                       type="button"
                       onClick={(clickEvent) => {
-                        clickEvent.stopPropagation()
-                        onOpenEvent(event)
+                        clickEvent.stopPropagation();
+                        onOpenEvent(event);
                       }}
                       className={cn(
                         "group/event flex h-[18px] w-full items-center gap-1 overflow-hidden rounded-[5px] px-1.5 text-left text-[10px] font-medium ring-1 ring-inset transition-colors",
@@ -203,7 +206,7 @@ export function MonthView({
                       )}
                       <span className="truncate">{event.title}</span>
                     </button>
-                  )
+                  );
                 })}
               </div>
 
@@ -228,9 +231,9 @@ export function MonthView({
                 <span className="pointer-events-none absolute inset-0 ring-1 ring-brand/35 ring-inset" />
               )}
             </div>
-          )
+          );
         })}
       </div>
     </div>
-  )
+  );
 }

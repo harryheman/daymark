@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useRef } from "react"
+import { useEffect, useMemo, useRef } from "react";
 import {
   eachDayOfInterval,
   endOfWeek,
   format,
   isSameDay,
   startOfWeek,
-} from "date-fns"
-import { Plus } from "lucide-react"
+} from "date-fns";
+import { Plus } from "lucide-react";
 
 import {
   PRIORITY_MAP,
@@ -17,23 +17,23 @@ import {
   sortEvents,
   timeToMinutes,
   type CalendarEvent,
-} from "@/lib/calendar"
-import { cn } from "@/lib/utils"
+} from "@/lib/calendar";
+import { cn } from "@/lib/utils";
 
-const START_HOUR = 6
-const END_HOUR = 22
-const HOUR_HEIGHT = 52
+const START_HOUR = 6;
+const END_HOUR = 22;
+const HOUR_HEIGHT = 52;
 const HOURS = Array.from(
   { length: END_HOUR - START_HOUR },
   (_, index) => START_HOUR + index,
-)
-const GRID_HEIGHT = HOURS.length * HOUR_HEIGHT
+);
+const GRID_HEIGHT = HOURS.length * HOUR_HEIGHT;
 
 interface WeekViewProps {
-  currentDate: Date
-  events: CalendarEvent[]
-  onOpenEvent: (event: CalendarEvent) => void
-  onAddEvent: (date: Date, startTime?: string) => void
+  currentDate: Date;
+  events: CalendarEvent[];
+  onOpenEvent: (event: CalendarEvent) => void;
+  onAddEvent: (date: Date, startTime?: string) => void;
 }
 
 export function WeekView({
@@ -43,48 +43,49 @@ export function WeekView({
   onAddEvent,
 }: WeekViewProps) {
   const days = useMemo(() => {
-    const start = startOfWeek(currentDate, { weekStartsOn: 1 })
+    const start = startOfWeek(currentDate, { weekStartsOn: 1 });
     return eachDayOfInterval({
       start,
       end: endOfWeek(currentDate, { weekStartsOn: 1 }),
-    })
-  }, [currentDate])
+    });
+  }, [currentDate]);
 
   const eventsByDay = useMemo(() => {
-    const map = new Map<string, CalendarEvent[]>()
+    const map = new Map<string, CalendarEvent[]>();
     for (const event of events) {
-      const list = map.get(event.date) ?? []
-      list.push(event)
-      map.set(event.date, list)
+      const list = map.get(event.date) ?? [];
+      list.push(event);
+      map.set(event.date, list);
     }
-    for (const [key, list] of map) map.set(key, sortEvents(list))
-    return map
-  }, [events])
+    for (const [key, list] of map) map.set(key, sortEvents(list));
+    return map;
+  }, [events]);
 
   const hasAllDayEvents = days.some((day) =>
     (eventsByDay.get(formatDateKey(day)) ?? []).some((event) => event.allDay),
-  )
+  );
 
-  const now = new Date()
-  const nowMinutes = now.getHours() * 60 + now.getMinutes()
-  const showNowLine = nowMinutes >= START_HOUR * 60 && nowMinutes < END_HOUR * 60
-  const scrollRef = useRef<HTMLDivElement>(null)
+  const now = new Date();
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  const showNowLine =
+    nowMinutes >= START_HOUR * 60 && nowMinutes < END_HOUR * 60;
+  const scrollRef = useRef<HTMLDivElement>(null);
   const timezoneLabel = useMemo(() => {
-    const offset = -new Date().getTimezoneOffset()
-    const sign = offset >= 0 ? "+" : "−"
-    const hours = Math.floor(Math.abs(offset) / 60)
-    const minutes = Math.abs(offset) % 60
-    return `GMT${sign}${hours}${minutes ? `:${String(minutes).padStart(2, "0")}` : ""}`
-  }, [])
+    const offset = -new Date().getTimezoneOffset();
+    const sign = offset >= 0 ? "+" : "−";
+    const hours = Math.floor(Math.abs(offset) / 60);
+    const minutes = Math.abs(offset) % 60;
+    return `GMT${sign}${hours}${minutes ? `:${String(minutes).padStart(2, "0")}` : ""}`;
+  }, []);
 
   useEffect(() => {
-    const container = scrollRef.current
-    if (!container) return
-    const focusMinutes = Math.max(nowMinutes - 90, START_HOUR * 60)
+    const container = scrollRef.current;
+    if (!container) return;
+    const focusMinutes = Math.max(nowMinutes - 90, START_HOUR * 60);
     container.scrollTop =
-      ((focusMinutes - START_HOUR * 60) / 60) * HOUR_HEIGHT - 12
+      ((focusMinutes - START_HOUR * 60) / 60) * HOUR_HEIGHT - 12;
     // Only position the timeline once, on mount.
-  }, [])
+  }, []);
 
   return (
     <div className="overflow-hidden rounded-2xl border bg-card shadow-[0_1px_3px_rgba(0,0,0,0.03)] min-[900px]:flex min-[900px]:min-h-0 min-[900px]:flex-1 min-[900px]:flex-col">
@@ -100,8 +101,8 @@ export function WeekView({
               </span>
             </div>
             {days.map((day) => {
-              const isToday = isSameDay(day, new Date())
-              const count = (eventsByDay.get(formatDateKey(day)) ?? []).length
+              const isToday = isSameDay(day, new Date());
+              const count = (eventsByDay.get(formatDateKey(day)) ?? []).length;
               return (
                 <div
                   key={day.toISOString()}
@@ -131,7 +132,7 @@ export function WeekView({
                     )}
                   </div>
                 </div>
-              )
+              );
             })}
           </div>
 
@@ -145,14 +146,14 @@ export function WeekView({
               {days.map((day) => {
                 const allDay = (
                   eventsByDay.get(formatDateKey(day)) ?? []
-                ).filter((event) => event.allDay)
+                ).filter((event) => event.allDay);
                 return (
                   <div
                     key={day.toISOString()}
                     className="min-h-8 space-y-0.5 border-l p-1"
                   >
                     {allDay.slice(0, 2).map((event) => {
-                      const priority = PRIORITY_MAP[event.priority]
+                      const priority = PRIORITY_MAP[event.priority];
                       return (
                         <button
                           key={event.id}
@@ -171,7 +172,7 @@ export function WeekView({
                           />
                           <span className="truncate">{event.title}</span>
                         </button>
-                      )
+                      );
                     })}
                     {allDay.length > 2 && (
                       <p className="px-1.5 text-[8.5px] text-muted-foreground">
@@ -179,7 +180,7 @@ export function WeekView({
                       </p>
                     )}
                   </div>
-                )
+                );
               })}
             </div>
           )}
@@ -198,11 +199,11 @@ export function WeekView({
             </div>
 
             {days.map((day) => {
-              const dateKey = formatDateKey(day)
+              const dateKey = formatDateKey(day);
               const dayEvents = (eventsByDay.get(dateKey) ?? []).filter(
                 (event) => !event.allDay,
-              )
-              const isToday = isSameDay(day, new Date())
+              );
+              const isToday = isSameDay(day, new Date());
 
               return (
                 <div
@@ -210,16 +211,15 @@ export function WeekView({
                   className="group/column relative cursor-crosshair border-l transition-colors hover:bg-accent/15"
                   style={{ height: GRID_HEIGHT }}
                   onClick={(event) => {
-                    const rect = event.currentTarget.getBoundingClientRect()
-                    const y = event.clientY - rect.top
-                    const rawMinutes =
-                      START_HOUR * 60 + (y / HOUR_HEIGHT) * 60
-                    const snapped = Math.round(rawMinutes / 30) * 30
+                    const rect = event.currentTarget.getBoundingClientRect();
+                    const y = event.clientY - rect.top;
+                    const rawMinutes = START_HOUR * 60 + (y / HOUR_HEIGHT) * 60;
+                    const snapped = Math.round(rawMinutes / 30) * 30;
                     const clamped = Math.min(
                       Math.max(snapped, START_HOUR * 60),
                       END_HOUR * 60 - 30,
-                    )
-                    onAddEvent(day, minutesToTime(clamped))
+                    );
+                    onAddEvent(day, minutesToTime(clamped));
                   }}
                   aria-label={`Add event on ${format(day, "EEEE, MMMM d")}`}
                 >
@@ -235,32 +235,32 @@ export function WeekView({
                   ))}
 
                   {dayEvents.map((event) => {
-                    const start = timeToMinutes(event.startTime)
-                    const end = timeToMinutes(event.endTime)
-                    const clampedStart = Math.max(start, START_HOUR * 60)
-                    const clampedEnd = Math.min(end, END_HOUR * 60)
+                    const start = timeToMinutes(event.startTime);
+                    const end = timeToMinutes(event.endTime);
+                    const clampedStart = Math.max(start, START_HOUR * 60);
+                    const clampedEnd = Math.min(end, END_HOUR * 60);
                     if (
                       clampedEnd <= START_HOUR * 60 ||
                       clampedStart >= END_HOUR * 60
                     ) {
-                      return null
+                      return null;
                     }
 
                     const top =
-                      ((clampedStart - START_HOUR * 60) / 60) * HOUR_HEIGHT
+                      ((clampedStart - START_HOUR * 60) / 60) * HOUR_HEIGHT;
                     const height = Math.max(
                       ((clampedEnd - clampedStart) / 60) * HOUR_HEIGHT,
                       24,
-                    )
-                    const priority = PRIORITY_MAP[event.priority]
+                    );
+                    const priority = PRIORITY_MAP[event.priority];
 
                     return (
                       <button
                         key={event.id}
                         type="button"
                         onClick={(clickEvent) => {
-                          clickEvent.stopPropagation()
-                          onOpenEvent(event)
+                          clickEvent.stopPropagation();
+                          onOpenEvent(event);
                         }}
                         className={cn(
                           "group/event absolute inset-x-1 z-10 overflow-hidden rounded-md border-l-[3px] px-1.5 py-1 text-left shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all hover:z-20 hover:shadow-md",
@@ -278,7 +278,7 @@ export function WeekView({
                           </p>
                         )}
                       </button>
-                    )
+                    );
                   })}
 
                   {isToday && showNowLine && (
@@ -296,8 +296,8 @@ export function WeekView({
                   <button
                     type="button"
                     onClick={(event) => {
-                      event.stopPropagation()
-                      onAddEvent(day)
+                      event.stopPropagation();
+                      onAddEvent(day);
                     }}
                     className="absolute top-2 right-2 z-20 flex size-6 items-center justify-center rounded-md bg-card/90 text-muted-foreground opacity-0 shadow-sm ring-1 ring-border transition-all group-hover/column:opacity-100 hover:text-foreground focus-visible:opacity-100 focus-visible:ring-ring/50"
                     aria-label={`Add event on ${format(day, "MMMM d")}`}
@@ -305,11 +305,11 @@ export function WeekView({
                     <Plus className="size-3.5" />
                   </button>
                 </div>
-              )
+              );
             })}
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }

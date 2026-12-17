@@ -1,24 +1,24 @@
-import { useState, type ReactNode } from "react"
-import { format } from "date-fns"
-import { CalendarDays } from "lucide-react"
+import { useState, type ReactNode } from "react";
+import { format } from "date-fns";
+import { CalendarDays } from "lucide-react";
 
-import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar"
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover"
-import { cn } from "@/lib/utils"
-import { brandCalendarClassNames } from "@/lib/calendar-styles"
+} from "@/components/ui/popover";
+import { cn } from "@/lib/utils";
+import { brandCalendarClassNames } from "@/lib/calendar-styles";
 
 interface DatePickerButtonProps {
-  value: Date
-  onChange: (date: Date) => void
-  children?: ReactNode
-  className?: string
-  align?: "start" | "center" | "end"
-  ariaLabel?: string
+  value: Date;
+  onChange: (date: Date) => void;
+  children?: ReactNode;
+  className?: string;
+  align?: "start" | "center" | "end";
+  ariaLabel?: string;
 }
 
 export function DatePickerButton({
@@ -29,7 +29,7 @@ export function DatePickerButton({
   align = "start",
   ariaLabel,
 }: DatePickerButtonProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Popover open={open} onOpenChange={(nextOpen) => setOpen(nextOpen)}>
@@ -56,14 +56,14 @@ export function DatePickerButton({
           selected={value}
           defaultMonth={value}
           onSelect={(date) => {
-            if (!date) return
-            onChange(date)
-            setOpen(false)
+            if (!date) return;
+            onChange(date);
+            setOpen(false);
           }}
           classNames={brandCalendarClassNames}
           autoFocus
         />
       </PopoverContent>
     </Popover>
-  )
+  );
 }

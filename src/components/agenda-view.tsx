@@ -1,38 +1,33 @@
-import { useMemo } from "react"
-import {
-  addDays,
-  format,
-  isSameDay,
-  startOfDay,
-} from "date-fns"
-import { CalendarDays, ChevronRight, MapPin, Plus } from "lucide-react"
+import { useMemo } from "react";
+import { addDays, format, isSameDay, startOfDay } from "date-fns";
+import { CalendarDays, ChevronRight, MapPin, Plus } from "lucide-react";
 
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 import {
   PRIORITY_MAP,
   formatTime,
   parseDateKey,
   sortEvents,
   type CalendarEvent,
-} from "@/lib/calendar"
-import { cn } from "@/lib/utils"
+} from "@/lib/calendar";
+import { cn } from "@/lib/utils";
 
 interface AgendaViewProps {
-  events: CalendarEvent[]
-  query?: string
-  emptyTitle: string
-  emptyDescription: string
-  onOpenEvent: (event: CalendarEvent) => void
-  onAddEvent: () => void
-  showAddButton?: boolean
-  className?: string
+  events: CalendarEvent[];
+  query?: string;
+  emptyTitle: string;
+  emptyDescription: string;
+  onOpenEvent: (event: CalendarEvent) => void;
+  onAddEvent: () => void;
+  showAddButton?: boolean;
+  className?: string;
 }
 
 function Highlight({ text, query }: { text: string; query?: string }) {
-  const needle = query?.trim().toLowerCase()
-  if (!needle) return <>{text}</>
-  const index = text.toLowerCase().indexOf(needle)
-  if (index === -1) return <>{text}</>
+  const needle = query?.trim().toLowerCase();
+  if (!needle) return <>{text}</>;
+  const index = text.toLowerCase().indexOf(needle);
+  if (index === -1) return <>{text}</>;
   return (
     <>
       {text.slice(0, index)}
@@ -41,14 +36,14 @@ function Highlight({ text, query }: { text: string; query?: string }) {
       </mark>
       {text.slice(index + needle.length)}
     </>
-  )
+  );
 }
 
 function dayLabel(date: Date): string {
-  const today = startOfDay(new Date())
-  if (isSameDay(date, today)) return "Today"
-  if (isSameDay(date, addDays(today, 1))) return "Tomorrow"
-  return format(date, "EEEE")
+  const today = startOfDay(new Date());
+  if (isSameDay(date, today)) return "Today";
+  if (isSameDay(date, addDays(today, 1))) return "Tomorrow";
+  return format(date, "EEEE");
 }
 
 export function AgendaView({
@@ -62,19 +57,24 @@ export function AgendaView({
   className,
 }: AgendaViewProps) {
   const groups = useMemo(() => {
-    const sorted = sortEvents(events)
-    const map = new Map<string, CalendarEvent[]>()
+    const sorted = sortEvents(events);
+    const map = new Map<string, CalendarEvent[]>();
     for (const event of sorted) {
-      const list = map.get(event.date) ?? []
-      list.push(event)
-      map.set(event.date, list)
+      const list = map.get(event.date) ?? [];
+      list.push(event);
+      map.set(event.date, list);
     }
-    return [...map.entries()]
-  }, [events])
+    return [...map.entries()];
+  }, [events]);
 
   if (groups.length === 0) {
     return (
-      <div className={cn("flex flex-col items-center justify-center rounded-2xl border bg-card px-6 py-16 text-center shadow-[0_1px_3px_rgba(0,0,0,0.03)] sm:py-24", className)}>
+      <div
+        className={cn(
+          "flex flex-col items-center justify-center rounded-2xl border bg-card px-6 py-16 text-center shadow-[0_1px_3px_rgba(0,0,0,0.03)] sm:py-24",
+          className,
+        )}
+      >
         <div className="relative flex size-14 items-center justify-center rounded-2xl bg-brand/10 text-brand">
           <CalendarDays className="size-6" strokeWidth={1.7} />
           <span className="absolute -top-1 -right-1 size-3 rounded-full bg-brand ring-4 ring-card" />
@@ -92,7 +92,7 @@ export function AgendaView({
           </Button>
         )}
       </div>
-    )
+    );
   }
 
   return (
@@ -103,8 +103,8 @@ export function AgendaView({
       )}
     >
       {groups.map(([dateKey, dayEvents]) => {
-        const date = parseDateKey(dateKey)
-        const isToday = isSameDay(date, new Date())
+        const date = parseDateKey(dateKey);
+        const isToday = isSameDay(date, new Date());
         return (
           <div
             key={dateKey}
@@ -140,7 +140,7 @@ export function AgendaView({
 
               <div className="space-y-0.5">
                 {dayEvents.map((event) => {
-                  const priority = PRIORITY_MAP[event.priority]
+                  const priority = PRIORITY_MAP[event.priority];
                   return (
                     <button
                       key={event.id}
@@ -196,13 +196,13 @@ export function AgendaView({
                       </span>
                       <ChevronRight className="size-4 shrink-0 text-muted-foreground/50 transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
                     </button>
-                  )
+                  );
                 })}
               </div>
             </div>
           </div>
-        )
+        );
       })}
     </div>
-  )
+  );
 }
