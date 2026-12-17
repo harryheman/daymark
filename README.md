@@ -33,7 +33,6 @@ npx pwa-assets-generator
 
 The app is deployed at <https://daymark-app-web.netlify.app/> through Netlify's Git integration: every push to `main` triggers a build using the settings in `netlify.toml` (build command, SPA fallback, and cache headers for the service worker and manifest).
 
-
 ## Getting started
 
 ```bash
