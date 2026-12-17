@@ -1,12 +1,5 @@
 import { format } from 'date-fns'
-import {
-  AlignLeft,
-  CalendarDays,
-  Clock,
-  MapPin,
-  Pencil,
-  Trash2,
-} from 'lucide-react'
+import { AlignLeft, CalendarDays, Clock, MapPin } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { format } from 'date-fns'
-import { CalendarPlus, Check, Clock, MapPin, Pencil, Plus } from 'lucide-react'
+import { CalendarPlus, Clock, MapPin, Pencil } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import {
