@@ -7,9 +7,9 @@ A calm, personal event-scheduling calendar built with Vite, React, TypeScript, T
 - **Month, week, and agenda views** for planning at different levels of detail.
 - **Create, edit, and delete events** with title, date, time, all-day toggle, priority, location, and notes.
 - **Day timeline** with previous/next navigation and a live "today" indicator in week view.
-- **Priority levels** — High (red), Medium (blue), and Low (green) — with color-coded events and one-click filters.
+- **Priority levels** - High (red), Medium (blue), and Low (green) - with color-coded events and one-click filters.
 - **Search** across event titles, locations, notes, and priority levels.
-- **Local persistence** — events, theme, and preferred view are saved in `localStorage`.
+- **Local persistence** - events, theme, and preferred view are saved in `localStorage`.
 - **Light and dark themes**, keyboard shortcuts, and responsive layouts with a mobile sidebar.
 - **Shadcn UI** components (Base UI primitives): dialog, sheet, calendar, popover, select, switch, alert dialog, tooltip, sonner, and more.
 
@@ -44,4 +44,4 @@ npm run lint     # run oxlint
 | `/`            | Focus search  |
 | `Esc`          | Clear search  |
 
-Add or delete events freely — everything is stored locally in your browser.
+Add or delete events freely - everything is stored locally in your browser.

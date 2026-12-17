@@ -94,7 +94,7 @@ export function TopBar({
           type='button'
           onClick={onHome}
           className='flex shrink-0 items-center gap-2.5 rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/50'
-          aria-label='Daymark — go to today'
+          aria-label='Daymark - go to today'
         >
           <span className='relative flex size-9 items-center justify-center rounded-[11px] bg-primary text-primary-foreground shadow-sm'>
             <CalendarDays className='size-[18px]' strokeWidth={1.9} />
