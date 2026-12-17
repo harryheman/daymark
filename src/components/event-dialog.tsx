@@ -304,7 +304,7 @@ function EventForm({
         )}
       </div>
 
-      <div className='flex flex-col-reverse gap-2 border-t bg-muted/30 p-4 sm:flex-row sm:justify-end'>
+      <div className='flex flex-col gap-2 border-t bg-muted/30 p-4 sm:flex-row sm:justify-end'>
         <Button type='submit' className='h-9 gap-1.5'>
           {isEditing ? <>Save</> : <>Create</>}
         </Button>
