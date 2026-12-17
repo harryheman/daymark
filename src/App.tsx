@@ -544,10 +544,10 @@ function App() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Keep</AlertDialogCancel>
             <AlertDialogAction variant='destructive' onClick={confirmDelete}>
               Delete
             </AlertDialogAction>
+            <AlertDialogCancel>Keep</AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
