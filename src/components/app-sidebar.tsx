@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, Plus } from "lucide-react";
 
 import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
+import { PwaInstallButton } from "@/components/pwa-install-button";
 import {
   Sheet,
   SheetContent,
@@ -293,6 +294,7 @@ function SidebarContent({
       </div>
 
       <div className="mt-auto border-t px-5 py-4">
+        <PwaInstallButton />
         <p className="flex items-center gap-2 text-[10.5px] text-muted-foreground">
           <span className="size-1.5 rounded-full bg-brand" />
           Make room for what matters.

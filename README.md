@@ -12,6 +12,27 @@ A calm, personal event-scheduling calendar built with Vite, React, TypeScript, T
 - **Local persistence** - events, theme, and preferred view are saved in `localStorage`.
 - **Light and dark themes**, keyboard shortcuts, and responsive layouts with a mobile sidebar.
 - **Shadcn UI** components (Base UI primitives): dialog, sheet, calendar, popover, select, switch, alert dialog, tooltip, sonner, and more.
+- **Installable PWA** - standalone app window, home-screen icons, and full offline support through a Workbox service worker.
+
+## PWA
+
+Daymark ships as a progressive web app:
+
+- `manifest.webmanifest` is generated at build time with app icons (including a maskable icon).
+- A Workbox service worker precaches the app shell and every static asset, so the calendar opens and works offline.
+- On supported browsers an **Install Daymark** button appears in the sidebar footer; on iOS the same button explains the Share → Add to Home Screen flow.
+- Events, theme, and view preferences stay in `localStorage` and remain available offline.
+
+Regenerate the icons after changing `public/favicon.svg`:
+
+```bash
+npx pwa-assets-generator
+```
+
+## Deployment
+
+The app is deployed at <https://daymark-app-web.netlify.app/> through Netlify's Git integration: every push to `main` triggers a build using the settings in `netlify.toml` (build command, SPA fallback, and cache headers for the service worker and manifest).
+
 
 ## Getting started
 
